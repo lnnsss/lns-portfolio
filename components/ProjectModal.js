@@ -15,7 +15,7 @@ function GalleryMedia({ src, projectTitle, index, onOpen }) {
   if (isVideoUrl(src)) {
     return (
       <div className={`${styles.galleryItem} ${styles.galleryVideo}`}>
-        <video controls playsInline preload="metadata" aria-label={`${projectTitle} — видео ${index + 1}`}>
+        <video controls playsInline preload="none" aria-label={`${projectTitle} — видео ${index + 1}`}>
           <source src={src} />
           Ваш браузер не поддерживает видео.
         </video>
@@ -25,7 +25,7 @@ function GalleryMedia({ src, projectTitle, index, onOpen }) {
 
   return (
     <button className={styles.galleryItem} onClick={() => onOpen(src)}>
-      <SmartImage src={src} alt={`${projectTitle} — изображение ${index + 1}`} width={1200} height={900} />
+      <SmartImage src={src} alt={`${projectTitle} — изображение ${index + 1}`} width={1200} height={900} sizes="(max-width: 760px) 94vw, 33vw" />
     </button>
   );
 }
@@ -87,7 +87,7 @@ export default function ProjectModal({ project, onClose }) {
 
             <div className={styles.caseIntro}>
               <button className={styles.heroImage} onClick={() => setActiveImage(project.image)}>
-                <SmartImage src={project.image} alt={project.title} width={1000} height={1250} priority />
+                <SmartImage src={project.image} alt={project.title} width={1000} height={1250} sizes="(max-width: 760px) 94vw, (max-width: 1120px) 45vw, 460px" priority />
               </button>
               <div className={styles.caseCopy}>
                 <div className={styles.details}>
@@ -151,7 +151,7 @@ export default function ProjectModal({ project, onClose }) {
                   exit={{ scale: 0.97, y: 16 }}
                   transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <SmartImage src={activeImage} alt={`${project.title} - крупный просмотр`} width={1500} height={1100} />
+                  <SmartImage src={activeImage} alt={`${project.title} - крупный просмотр`} width={1500} height={1100} unoptimized loading="eager" />
                 </motion.div>
               </motion.div>
             ) : null}

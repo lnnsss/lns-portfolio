@@ -1,13 +1,24 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 
-function isRemoteImage(src) {
-  return typeof src === "string" && /^https?:\/\//i.test(src);
-}
+const OPTIMIZED_IMAGE_PATH = /^\/(?:media\/|aboutMe\/[^/]+\.webp$)/;
 
-export default function SmartImage({ src, alt, width, height, priority, ...props }) {
-  if (isRemoteImage(src)) {
-    return <img src={src} alt={alt} width={width} height={height} loading={priority ? "eager" : "lazy"} {...props} />;
-  }
+export default function SmartImage({ src, alt, width, height, priority, unoptimized, ...props }) {
+  const [failedPreview, setFailedPreview] = useState(null);
+  const canOptimize = typeof src === "string" && OPTIMIZED_IMAGE_PATH.test(src);
 
-  return <Image src={src} alt={alt} width={width} height={height} priority={priority} {...props} />;
+  return (
+    <Image
+      {...props}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      priority={priority}
+      unoptimized={unoptimized || !canOptimize || failedPreview === src}
+      onError={canOptimize && !unoptimized && failedPreview !== src ? () => setFailedPreview(src) : undefined}
+    />
+  );
 }

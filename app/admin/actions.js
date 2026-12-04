@@ -1,7 +1,8 @@
 "use server";
 
 import { PROJECT_FILTERS } from "@/lib/project-filters";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { PORTFOLIO_CONTENT_TAG } from "@/lib/content";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -104,6 +105,7 @@ function imageUrlFromPreparedUpload(formData, fieldName) {
 }
 
 function refresh(slug) {
+  revalidateTag(PORTFOLIO_CONTENT_TAG);
   revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/admin/projects");

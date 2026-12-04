@@ -29,15 +29,23 @@ async function proxyMedia(request, context, method) {
     if (value) requestHeaders.set(name, value);
   }
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
   let upstream;
   try {
     upstream = await fetch(upstreamUrl(path), {
       method,
       headers: requestHeaders,
-      cache: "no-store"
+      cache: "no-store",
+      signal: controller.signal
     });
   } catch {
-    return new Response("Media is temporarily unavailable", { status: 502 });
+    return new Response("Media is temporarily unavailable", {
+      status: 502,
+      headers: { "cache-control": "no-store" }
+    });
+  } finally {
+    clearTimeout(timeout);
   }
 
   const responseHeaders = new Headers();
@@ -51,6 +59,9 @@ async function proxyMedia(request, context, method) {
       ? "public, max-age=31536000, immutable"
       : "no-store"
   );
+  if (method === "GET" && upstream.status === 200 && !requestHeaders.has("range")) {
+    responseHeaders.set("vercel-cdn-cache-control", "public, s-maxage=86400");
+  }
   responseHeaders.set("x-content-type-options", "nosniff");
 
   const hasBody = method !== "HEAD" && upstream.status !== 304;

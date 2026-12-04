@@ -6,9 +6,12 @@ const nextConfig = {
     }
   },
   images: {
-    unoptimized: true,
-    dangerouslyAllowSVG: true,
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;"
+    localPatterns: [
+      { pathname: "/heroStar.webp", search: "" },
+      { pathname: "/aboutMe/*.webp", search: "" },
+      { pathname: "/media/**" }
+    ],
+    minimumCacheTTL: 86400
   }
 };
 

@@ -143,7 +143,7 @@ export default function WorkList({ projects }) {
                     hidden: { opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 32, transition: { duration: reduceMotion ? 0 : 0.16 } },
                     visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] } }
                   }}>
-                  <SmartImage src={project.image} alt={`${project.title} - обложка проекта`} width={760} height={950} />
+                  <SmartImage src={project.image} alt={`${project.title} - обложка проекта`} width={760} height={950} sizes="(max-width: 430px) 72vw, (max-width: 620px) 310px, (max-width: 950px) 190px, (max-width: 1650px) 20vw, 330px" />
                   <span className={styles.cardShade} />
                   <span className={styles.cardTitle}>{project.title}</span>
                   <span className={styles.cardMeta}>

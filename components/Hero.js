@@ -190,36 +190,27 @@ export default function Hero() {
         ref={starRef}
         className={styles.star}
         style={{ x: starPosition.x, y: starPosition.y }}
-        initial={{ opacity: 0, scale: 0.82, rotate: -10 }}
+        initial={false}
         animate={{ opacity: 0.9, scale: 1, rotate: 0 }}
-        transition={{ duration: 0.9, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         onPointerDown={handleStarPointerDown}
         onPointerMove={handleStarPointerMove}
         onPointerUp={handleStarPointerUp}
         onPointerCancel={handleStarPointerUp}
         aria-hidden="true"
       >
-        <Image src="/heroStar.webp" alt="" width={1456} height={1456} priority />
+        <Image src="/heroStar.webp" alt="" width={1456} height={1456} sizes="(max-width: 478px) 220px, (max-width: 847px) 46vw, (max-width: 900px) 390px, (max-width: 1600px) 35vw, 560px" priority />
       </motion.div>
       <div className={styles.copy}>
         <h1 aria-label="Креатор для твоих идей, проектов, мечтаний, целей, креативов, амбиций и смыслов">
           <span className={styles.line}>
-            <motion.span
-              initial={{ y: "112%", rotate: 2 }}
-              animate={{ y: 0, rotate: 0 }}
-              transition={{ duration: 0.96, delay: 1.86, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <span>
               <span className={styles.heroWord}>Креатор</span>
               <span className={styles.heroWord}>для</span>
-            </motion.span>
+            </span>
           </span>
           <span className={styles.line}>
-            <motion.span
-              className={styles.rotatingLine}
-              initial={{ y: "112%", rotate: 2 }}
-              animate={{ y: 0, rotate: 0 }}
-              transition={{ duration: 0.96, delay: 1.99, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <span className={styles.rotatingLine}>
               <span>твоих</span>
               <span className={styles.wordMask} aria-hidden="true">
                 <span className={styles.wordStack}>
@@ -230,20 +221,17 @@ export default function Hero() {
                   ))}
                 </span>
               </span>
-            </motion.span>
+            </span>
           </span>
         </h1>
       </div>
-      <motion.a
+      <a
         className={styles.mobileAboutAnchor}
         href="#about"
         aria-label="Перейти к блоку обо мне"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 2.28, ease: [0.22, 1, 0.36, 1] }}
       >
         <span />
-      </motion.a>
+      </a>
     </section>
   );
 }

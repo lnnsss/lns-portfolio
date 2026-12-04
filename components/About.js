@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import SmartImage from "./SmartImage";
 import styles from "./About.module.css";
 
@@ -9,25 +9,26 @@ const slideDuration = 4600;
 
 export default function About({ content }) {
   const aboutSlides = content.slides.length ? content.slides : [];
-  const [activeSlide, setActiveSlide] = useState(0);
+  const frameRef = useRef(null);
+  const isInView = useInView(frameRef);
+  const [{ activeSlide, previousSlide }, setSlide] = useState({ activeSlide: 0, previousSlide: null });
 
   useEffect(() => {
-    if (aboutSlides.length < 2) return undefined;
+    if (!isInView || aboutSlides.length < 2) return undefined;
 
     const timer = window.setTimeout(() => {
-      setActiveSlide((index) => (index + 1) % aboutSlides.length);
+      setSlide({ activeSlide: (activeSlide + 1) % aboutSlides.length, previousSlide: activeSlide });
     }, slideDuration);
 
     return () => window.clearTimeout(timer);
-  }, [activeSlide, aboutSlides.length]);
+  }, [activeSlide, aboutSlides.length, isInView]);
 
   function goToSlide(index) {
-    setActiveSlide(index);
+    if (index !== activeSlide) setSlide({ activeSlide: index, previousSlide: activeSlide });
   }
 
   function showNextSlide() {
-    if (!aboutSlides.length) return;
-    setActiveSlide((index) => (index + 1) % aboutSlides.length);
+    if (aboutSlides.length) goToSlide((activeSlide + 1) % aboutSlides.length);
   }
 
   return (
@@ -39,8 +40,8 @@ export default function About({ content }) {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.75 }}
       >
-        <div className={styles.imageFrame}>
-          {aboutSlides.map((slide, index) => (
+        <div ref={frameRef} className={styles.imageFrame}>
+          {aboutSlides.map((slide, index) => (index === activeSlide || index === previousSlide ? (
             <SmartImage
               key={slide.src}
               className={`${styles.image} ${index === activeSlide ? styles.imageActive : ""}`}
@@ -48,9 +49,9 @@ export default function About({ content }) {
               alt={slide.alt}
               width={900}
               height={900}
-              priority={index === 0}
+              sizes="(max-width: 620px) 100vw, (max-width: 900px) 560px, (max-width: 1440px) 43vw, 620px"
             />
-          ))}
+          ) : null))}
           <button className={styles.nextSlide} type="button" onClick={showNextSlide} aria-label="Показать следующее изображение" />
           <span className={styles.progress} style={{ "--slide-count": aboutSlides.length }}>
             {aboutSlides.map((slide, index) => (
