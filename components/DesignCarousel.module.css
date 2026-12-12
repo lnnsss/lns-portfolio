@@ -22,9 +22,14 @@
 .rail {
   display: flex;
   width: max-content;
-  gap: clamp(10px, 1.5vw, 20px);
+  --rail-gap: clamp(10px, 1.5vw, 20px);
+  gap: var(--rail-gap);
   padding: 18px var(--gutter) 34px;
-  will-change: transform;
+  animation: scrollRail 40s linear infinite;
+}
+
+@keyframes scrollRail {
+  to { transform: translateX(calc((-100% + 2 * var(--gutter) - var(--rail-gap)) / 3)); }
 }
 
 .frame {
@@ -136,7 +141,7 @@
 
 
   .rail {
-    gap: 12px;
+    --rail-gap: 12px;
     padding-bottom: 22px;
   }
 

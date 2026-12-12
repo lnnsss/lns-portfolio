@@ -1,18 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useMotionValue, useSpring, useMotionValueEvent } from "framer-motion";
 import { getProjectFilters } from "@/lib/project-filters";
 import WorkFilters from "./WorkFilters";
-import ProjectModal from "./ProjectModal";
 import SmartImage from "./SmartImage";
 import styles from "./WorkList.module.css";
+
+const ProjectModal = dynamic(() => import("./ProjectModal"), { ssr: false });
 
 export default function WorkList({ projects }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const filterId = useId();
   const reduceMotion = useReducedMotion();
   const visibleProjects = projects.filter((project) => activeFilter === "all" || getProjectFilters(project).includes(activeFilter));
+  const [modalLoaded, setModalLoaded] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [activeIndex, setActiveIndex] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -136,7 +139,10 @@ export default function WorkList({ projects }) {
                 onMouseEnter={() => setActiveIndex(index)}
                 onFocus={() => setActiveIndex(index)}
                 onBlur={() => setActiveIndex(null)}
-                onClick={() => setActiveProject(project)}
+                onClick={() => {
+                  setModalLoaded(true);
+                  setActiveProject(project);
+                }}
               >
                 <motion.span className={styles.card}
                   variants={{
@@ -174,7 +180,7 @@ export default function WorkList({ projects }) {
         </div>
       ) : null}
 
-      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+      {modalLoaded && <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />}
     </section>
   );
 }

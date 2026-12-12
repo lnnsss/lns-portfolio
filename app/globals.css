@@ -141,3 +141,18 @@ main {
     transition-duration: 0.01ms !important;
   }
 }
+
+.not-found {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 24px;
+  padding: var(--gutter);
+}
+
+.not-found a {
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

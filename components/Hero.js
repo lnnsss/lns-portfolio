@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import { getImageProps } from "next/image";
 import styles from "./Hero.module.css";
+
+const { props: starImage } = getImageProps({
+  src: "/heroStar.webp", alt: "", width: 1456, height: 1456,
+  sizes: "(max-width: 847px) 46vw, (max-width: 900px) 390px, (max-width: 1600px) 35vw, 560px",
+  quality: 65
+});
 
 const rotatingWords = [
   ["идей", "var(--hover-1)"],
@@ -21,7 +26,10 @@ export default function Hero() {
   const positionRef = useRef({ x: 0, y: 0 });
   const velocityRef = useRef({ x: 0.12, y: 0.08 });
   const dragRef = useRef(null);
-  const [starPosition, setStarPosition] = useState({ x: 0, y: 0 });
+  function moveStar(next) {
+    positionRef.current = next;
+    starRef.current.style.transform = `translate3d(${next.x}px, ${next.y}px, 0)`;
+  }
 
   useEffect(() => {
     let frame;
@@ -63,16 +71,17 @@ export default function Hero() {
         bounds
       );
 
-      positionRef.current = next;
-      setStarPosition(next);
+      moveStar(next);
     }
+
+    let bounds = getBounds();
+    const motion = window.matchMedia("(min-width: 561px) and (prefers-reduced-motion: no-preference)");
 
     function tick(now) {
       const delta = Math.min(34, now - previous);
       previous = now;
 
       if (!dragRef.current) {
-        const bounds = getBounds();
         if (bounds) {
           const velocity = velocityRef.current;
           const next = {
@@ -90,8 +99,7 @@ export default function Hero() {
             next.y = Math.min(bounds.maxY, Math.max(bounds.minY, next.y));
           }
 
-          positionRef.current = next;
-          setStarPosition(next);
+          moveStar(next);
         }
       }
 
@@ -99,18 +107,27 @@ export default function Hero() {
     }
 
     function handleResize() {
-      const bounds = getBounds();
+      bounds = getBounds();
       if (!bounds) return;
       const next = clampPosition(positionRef.current, bounds);
-      positionRef.current = next;
-      setStarPosition(next);
+      moveStar(next);
+    }
+
+    function updateAnimation() {
+      cancelAnimationFrame(frame);
+      if (motion.matches) {
+        previous = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
     }
 
     placeStar();
     window.addEventListener("resize", handleResize);
-    frame = requestAnimationFrame(tick);
+    motion.addEventListener("change", updateAnimation);
+    updateAnimation();
 
     return () => {
+      motion.removeEventListener("change", updateAnimation);
       window.removeEventListener("resize", handleResize);
       cancelAnimationFrame(frame);
     };
@@ -165,8 +182,7 @@ export default function Hero() {
     drag.lastX = event.clientX;
     drag.lastY = event.clientY;
     drag.lastTime = now;
-    positionRef.current = next;
-    setStarPosition(next);
+    moveStar(next);
   }
 
   function handleStarPointerUp(event) {
@@ -186,21 +202,21 @@ export default function Hero() {
 
   return (
     <section id="top" className={styles.hero} ref={heroRef}>
-      <motion.div
+      <div
         ref={starRef}
         className={styles.star}
-        style={{ x: starPosition.x, y: starPosition.y }}
-        initial={false}
-        animate={{ opacity: 0.9, scale: 1, rotate: 0 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         onPointerDown={handleStarPointerDown}
         onPointerMove={handleStarPointerMove}
         onPointerUp={handleStarPointerUp}
         onPointerCancel={handleStarPointerUp}
         aria-hidden="true"
       >
-        <Image src="/heroStar.webp" alt="" width={1456} height={1456} sizes="(max-width: 478px) 220px, (max-width: 847px) 46vw, (max-width: 900px) 390px, (max-width: 1600px) 35vw, 560px" priority />
-      </motion.div>
+        <picture>
+          <source media="(min-width: 561px)" srcSet={starImage.srcSet} sizes={starImage.sizes} />
+          {/* The decorative star is hidden on smaller screens. */}
+          <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width={1456} height={1456} alt="" fetchPriority="high" />
+        </picture>
+      </div>
       <div className={styles.copy}>
         <h1 aria-label="Креатор для твоих идей, проектов, мечтаний, целей, креативов, амбиций и смыслов">
           <span className={styles.line}>

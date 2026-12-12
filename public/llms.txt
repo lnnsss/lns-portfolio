@@ -1,0 +1,11 @@
+# lnsnostylist — Тимур Безбородников
+
+> Портфолио графического дизайнера и веб-разработчика из Казани.
+
+## Разделы портфолио
+
+- [Об авторе](https://lnsnostylist.ru/#about)
+- [Избранные проекты](https://lnsnostylist.ru/#work)
+- [Этапы работы](https://lnsnostylist.ru/#advantages)
+- [Дизайн-архив](https://lnsnostylist.ru/#designs)
+- [Контакты и социальные сети](https://lnsnostylist.ru/#social)

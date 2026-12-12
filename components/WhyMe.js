@@ -37,9 +37,9 @@ export default function WhyMe() {
         <span className="section-kicker">Почему выбирают меня</span>
         <h2 id="why-title" className="section-title">От первой идеи до готового продукта</h2>
       </div>
-      <div className={styles.grid}>
+      <ol className={styles.grid}>
         {points.map((point, index) => (
-          <motion.div
+          <motion.li
             key={point.title}
             className={styles.point}
             style={{ "--hover": `var(--hover-${(index % 5) + 1})` }}
@@ -48,14 +48,14 @@ export default function WhyMe() {
             viewport={{ once: true, margin: "-70px" }}
             transition={{ duration: 0.52, delay: index * 0.04 }}
           >
-            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
             <div className={styles.pointCopy}>
               <h3>{point.title}</h3>
               <p>{point.description}</p>
             </div>
-          </motion.div>
+          </motion.li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

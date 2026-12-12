@@ -120,6 +120,12 @@
     padding-bottom: 12px;
   }
 
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .menuButton {
     align-self: center;
     display: grid;

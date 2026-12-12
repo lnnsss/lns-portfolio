@@ -4,7 +4,7 @@ const siteTitle = "lns portfolio";
 const siteName = "lnsnostylist";
 const personName = "Тимур Безбородников";
 const siteDescription =
-  "Портфолио lnsnostylist: графический дизайнер, айдентика, визуальные системы, постеры, обложки, дизайн для соцсетей и аккуратная веб-разработка для презентации проектов.";
+  "Портфолио Тимура Безбородникова (lnsnostylist). Избранные проекты по айдентике, постеры, обложки, дизайн для соцсетей и веб-разработка.";
 const siteUrl = "https://lnsnostylist.ru";
 const previewImage = "/og-preview.webp";
 const previewImageUrl = `${siteUrl}${previewImage}`;
@@ -33,7 +33,7 @@ export const metadata = {
   },
   description: siteDescription,
   generator: "Next.js",
-  referrer: "origin-when-cross-origin",
+  referrer: "strict-origin-when-cross-origin",
   manifest: "/site.webmanifest",
   formatDetection: {
     email: false,

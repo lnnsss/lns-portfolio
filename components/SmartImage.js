@@ -12,6 +12,7 @@ export default function SmartImage({ src, alt, width, height, priority, unoptimi
   return (
     <Image
       {...props}
+      style={{ backgroundColor: "var(--paper)", ...props.style }}
       src={src}
       alt={alt}
       width={width}

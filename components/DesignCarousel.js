@@ -1,31 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import SmartImage from "./SmartImage";
 import styles from "./DesignCarousel.module.css";
 
 export default function DesignCarousel({ items }) {
   const images = [...items, ...items, ...items];
-  const railOffset = useMotionValue("0%");
   const [activeImage, setActiveImage] = useState(null);
-
-  useEffect(() => {
-    let frame;
-    let progress = 0;
-    let previous = performance.now();
-
-    function tick(now) {
-      const delta = now - previous;
-      previous = now;
-      progress = (progress + delta * 0.000025) % 1;
-      railOffset.set(`${-progress * 33.333}%`);
-      frame = requestAnimationFrame(tick);
-    }
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [railOffset]);
 
   return (
     <section id="designs" className={styles.designs} aria-labelledby="designs-title">
@@ -34,7 +16,7 @@ export default function DesignCarousel({ items }) {
         <h2 id="designs-title" className="section-title">То, что остаётся между кейсами</h2>
       </div>
       <div className={styles.viewport} aria-label="Карусель дизайн-работ">
-        <motion.div className={styles.rail} style={{ x: railOffset }}>
+        <div className={styles.rail}>
           {images.map((project, index) => (
             <button
               key={`${project.id}-${index}`}
@@ -42,11 +24,11 @@ export default function DesignCarousel({ items }) {
               style={{ "--accent": project.accent }}
               onClick={() => setActiveImage(project)}
             >
-              <SmartImage src={project.image} alt={`${project.title} - дизайн-фрагмент`} width={680} height={500} sizes="(max-width: 435px) 78vw, (max-width: 620px) 340px, (max-width: 781px) 250px, (max-width: 1625px) 32vw, 520px" />
+              <SmartImage src={project.image} alt={`${project.title} - дизайн-фрагмент`} width={680} height={500} quality={60} sizes="(max-width: 435px) 78vw, (max-width: 620px) 340px, (max-width: 781px) 250px, (max-width: 1625px) 32vw, 520px" />
               <span>{project.title}</span>
             </button>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       <AnimatePresence>
